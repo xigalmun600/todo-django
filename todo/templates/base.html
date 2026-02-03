@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="To do list" />
+        <meta name="keywords" content="To do" />
+        <title>
+            {% block title %}
+                To-Do App
+            {% endblock title %}
+        </title>
+        <link rel="stylesheet" href="{% static 'todo/css/style.css' %}">
+    </head>
+    <body>
+        <nav>
+            {% if user.is_authenticated %}
+                <p>Bienvenido, {{ user.username }} | <a href="{% url 'home' %}">Inicio</a> | <a href="{% url 'logout' %}">Cerrar sesión</a></p>
+            {% else %}
+                <p><a href="{% url 'login' %}">Iniciar sesión</a> | <a href="{% url 'register' %}">Registrarse</a></p>
+            {% endif %}
+        </nav>
+        <main class="container">
+            {% block content %}
+            {% endblock content %}
+        </main>
+    </body>
+</html>

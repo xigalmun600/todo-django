@@ -3,7 +3,10 @@ from django.contrib.auth.models import AbstractUser
 
 class CustomUser(AbstractUser):
     """ Custom user """
-    pass
+    is_psychopath = models.BooleanField(default=False)
+
+    def __str__(self):
+        return self.username
 
 class Category(models.Model):
     """ Category class """
@@ -28,7 +31,7 @@ class Task(models.Model):
 
     # Status
     priority = models.IntegerField(choices=Priority.choices, default=Priority.MEDIUM)
-    status = models.CharField(max_length=10, choices=Status.choices, default=Status.TODO)
+    status = models.CharField(max_length=8, choices=Status.choices, default=Status.TODO)
 
     # Fields
     title = models.CharField(max_length=200)

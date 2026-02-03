@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}
+    Lista de tareas
+{% endblock title %}
+{% block content %}
+    <h1>Mis Tareas</h1>
+    <div class="actions">
+        <a href="{% url "new_task" %}">Nueva tarea</a>
+    </div>
+{% endblock content %}
