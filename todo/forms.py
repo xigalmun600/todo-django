@@ -18,4 +18,4 @@ class NewCategoryForm(ModelForm):
 class UserRegistrationForm(UserCreationForm):
     class Meta:
         model = CustomUser
-        fields = ("username", "email", "is_psychopath")
+        fields = ("username", "email")
