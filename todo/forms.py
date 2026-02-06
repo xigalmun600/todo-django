@@ -1,15 +1,19 @@
-from django.forms import ModelForm
+from django import forms
+from django.contrib.auth import get_user_model
 from django.contrib.auth.forms import UserCreationForm
-from .models import Task, Category, CustomUser
+from .models import Task, Category
 
 
-class NewTaskForm(ModelForm):
+class NewTaskForm(forms.ModelForm):
     class Meta:
         model = Task
         exclude = ("user",)
+        widgets = {
+            "due_date": forms.DateTimeInput(attrs={"type": "datetime-local"}),
+        }
 
 
-class NewCategoryForm(ModelForm):
+class NewCategoryForm(forms.ModelForm):
     class Meta:
         model = Category
         exclude = ("user",)
@@ -17,5 +21,5 @@ class NewCategoryForm(ModelForm):
 
 class UserRegistrationForm(UserCreationForm):
     class Meta:
-        model = CustomUser
+        model = get_user_model()
         fields = ("username", "email")

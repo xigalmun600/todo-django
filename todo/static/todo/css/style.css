@@ -1,0 +1,86 @@
+* {
+    box-sizing: border-box;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #0d0d0d;
+    color: #e0e0e0;
+}
+
+nav {
+    background-color: #1a1a1a;
+    border-bottom: 1px solid #333;
+    padding: 0.5rem 1rem;
+    display: flex;
+    justify-content: flex-start;
+    gap: 1rem;
+}
+
+nav p {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+nav a, #logout_btn {
+    text-decoration: none;
+    color: #00ff00; /* Terminal Green */
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+nav a:hover, #logout_btn:hover {
+    text-decoration: underline;
+    color: #fff;
+}
+
+.terminal-prompt {
+    color: #ff00ff; /* Magenta prompt */
+    font-weight: bold;
+}
+
+.user-tag {
+    color: #555;
+    font-size: 0.9rem;
+}
+
+form {
+    display: inline;
+    margin: 0;
+}
+
+main {
+    padding: 2rem;
+    max-width: 800px;
+}
+
+h1 {
+    color: #00ff00;
+    font-size: 1.5rem;
+    margin-top: 0;
+}
+
+button {
+    background-color: #333;
+    color: white;
+    border: 1px solid #555;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+button:hover {
+    background-color: #444;
+}
+
+a {
+    color: #4da6ff;
+}

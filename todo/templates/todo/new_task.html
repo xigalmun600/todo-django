@@ -11,3 +11,12 @@
     </form>
     <a href={% url "new_cat" %}>Añadir categoria</a>
 {% endblock content %}
+{% block scripts %}
+    <script>
+    const checkbox = document.getElementById('id_all_day');
+    const dateInput = document.getElementById('id_due_date');
+    checkbox.addEventListener('change', () => {
+        dateInput.type = checkbox.checked ? 'date' : 'datetime-local';
+    });
+    </script>
+{% endblock scripts %}

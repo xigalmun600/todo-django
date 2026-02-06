@@ -1,32 +1,21 @@
 from django.db import models
 from django.contrib.auth.models import AbstractUser
 
-
 class CustomUser(AbstractUser):
-    """Custom user"""
-
     dark_theme = models.BooleanField(default=False)
 
     def __str__(self):
         return self.username
 
-
 class Category(models.Model):
-    """Category class"""
-
     title = models.CharField(max_length=200)
     description = models.TextField(blank=True)
-    user = models.ForeignKey(
-        CustomUser, on_delete=models.CASCADE, related_name="categories"
-    )
+    user = models.ForeignKey(CustomUser, on_delete=models.CASCADE, related_name="categories")
 
     def __str__(self):
         return self.title
 
-
 class Task(models.Model):
-    """Task class"""
-
     class Priority(models.IntegerChoices):
         LOW = 1, "Low"
         MEDIUM = 2, "Medium"
@@ -56,10 +45,7 @@ class Task(models.Model):
     def __str__(self):
         return self.title
 
-
 class Subtask(models.Model):
-    """Subtask class"""
-
     title = models.CharField(max_length=200)
     task = models.ForeignKey(Task, on_delete=models.CASCADE, related_name="subtasks")
     completed = models.BooleanField(default=False)
@@ -68,10 +54,7 @@ class Subtask(models.Model):
     def __str__(self):
         return self.title
 
-
 class Attachment(models.Model):
-    """Attachment class"""
-
     task = models.ForeignKey(Task, on_delete=models.CASCADE, related_name="attachments")
     file = models.FileField(upload_to="attachments/")
     uploaded_at = models.DateTimeField(auto_now_add=True)

@@ -4,7 +4,11 @@
 {% endblock title %}
 {% block content %}
     <h1>Mis Tareas</h1>
-    <div class="actions">
-        <a href="{% url "new_task" %}">Nueva tarea</a>
-    </div>
+    <a href="{% url "new_task" %}">Nueva tarea</a>
+    <ul>
+        {% for task in tasks %}
+            <li>{{ task.title }} {{ task.due_date }}</li>
+            <a href="{% url "details" task.pk %}">Detalles</a>
+        {% endfor %}
+    </ul>
 {% endblock content %}
