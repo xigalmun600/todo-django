@@ -1,12 +1,104 @@
 {% extends "base.html" %}
 {% block title %}
-    New category
+New category
 {% endblock title %}
+{% block styles %}
+<style>
+    #content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 0.5rem;
+        height: calc(100vh - 50px);
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    #content h1 {
+        color: #00ff00;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 1rem;
+    }
+
+    #content form {
+        background: #1a1a1a;
+        padding: 1.5rem 2rem;
+        border: 1px solid #333;
+        border-radius: 4px;
+        width: 100%;
+        max-width: 800px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+    }
+
+    #content form p {
+        margin-bottom: 0.6rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+    }
+
+    #content label {
+        color: #00ff00;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+    }
+
+    #content input,
+    #content textarea,
+    #content select {
+        background-color: #0d0d0d;
+        border: 1px solid #444;
+        color: #e0e0e0;
+        padding: 0.5rem;
+        font-family: 'Space Mono', monospace;
+        width: 100%;
+        outline: none;
+    }
+
+    #content input:focus,
+    #content textarea:focus,
+    #content select:focus {
+        border-color: #00ff00;
+        box-shadow: 0 0 5px rgba(0, 255, 0, 0.2);
+    }
+
+    #content #buttons button {
+        background-color: #00ff00;
+        color: #000;
+        border: none;
+        padding: 0.8rem 1rem;
+        font-weight: bold;
+        text-transform: uppercase;
+        cursor: pointer;
+        width: 100%;
+        text-align: center;
+        font-size: 0.9rem;
+    }
+
+    #content #buttons button:hover {
+        background-color: #00cc00;
+    }
+
+    #content #buttons {
+        display: flex;
+        flex-direction: row;
+        gap: 1rem;
+        margin-top: 0.5rem;
+        width: 100%;
+    }
+</style>
+{% endblock styles %}
+
 {% block content %}
-    <h1>Crear nueva categoria</h1>
+<section id="content">
+    <h1>Nueva categoría</h1>
     <form method="post">
         {% csrf_token %}
         {{ form.as_p }}
-        <button type="submit">Crear</button>
+        <div id="buttons">
+            <button type="submit">Crear</button>
+        </div>
     </form>
+</section>
 {% endblock content %}

@@ -4,18 +4,15 @@ from django.contrib.auth import login
 from .forms import NewTaskForm, NewCategoryForm, UserRegistrationForm
 from .models import Task
 
-
 # Create your views here.
 @login_required
 def home(request):
-    """landing page"""
     tasks = Task.objects.filter(user=request.user)
     return render(request, "todo/home.html", {"tasks": tasks})
 
 
 @login_required
 def new_task(request):
-    """new object"""
     form = NewTaskForm()
 
     if request.method == "POST":
@@ -28,10 +25,8 @@ def new_task(request):
 
     return render(request, "todo/new_task.html", {"form": form})
 
-
 @login_required
 def new_cat(request):
-    """new object"""
     if request.method == "POST":
         form = NewCategoryForm(request.POST)
         if form.is_valid():
@@ -43,10 +38,8 @@ def new_cat(request):
     form = NewCategoryForm()
     return render(request, "todo/new_category.html", {"form": form})
 
-
 @login_required
 def edit(request, pk):
-    """edit task"""
     task = get_object_or_404(Task, pk=pk, user=request.user)
     if request.method == "POST":
         form = NewTaskForm(request.POST, instance=task)
@@ -57,7 +50,6 @@ def edit(request, pk):
         form = NewTaskForm(instance=task)
     return render(request, "todo/edit_task.html", {"form": form, "task": task})
 
-
 @login_required
 def details(request, pk):
     task = get_object_or_404(Task, pk=pk, user=request.user)
@@ -65,7 +57,6 @@ def details(request, pk):
 
 
 def register(request):
-    """register user"""
     if request.method == "POST":
         form = UserRegistrationForm(request.POST)
         if form.is_valid():

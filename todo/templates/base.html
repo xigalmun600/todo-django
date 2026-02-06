@@ -1,40 +1,45 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="es">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="description" content="To do list" />
-        <meta name="keywords" content="To do" />
-        <title>
-            {% block title %}
-                To-Do App
-            {% endblock title %}
-        </title>
-        <link rel="stylesheet" href="{% static 'todo/css/style.css' %}">
-    </head>
-    <body>
-        <nav>
-            <span class="terminal-prompt">$</span>
-            {% if user.is_authenticated %}
-                <a href="{% url 'home' %}">ls home/</a>
-                <span class="terminal-prompt">></span>
-                <form action="{% url 'logout' %}" method="post">
-                    {% csrf_token %}
-                    <button type="submit" id="logout_btn">logout</button>
-                </form>
-                <span class="user-tag">[@{{ user.username }}]</span>
-            {% else %}
-                <a href="{% url 'login' %}">Iniciar sesion</a>
-                <span class="terminal-prompt">|</span>
-                <a href="{% url 'register' %}">Registrarse</a>
-            {% endif %}
-        </nav>
-        <main>
-            {% block content %}
-            {% endblock content %}
-        </main>
-        {% block scripts %}
-        {% endblock scripts %}
-    </body>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="To do list" />
+    <meta name="keywords" content="To do" />
+    <title>
+        {% block title %}
+        To-Do App
+        {% endblock title %}
+    </title>
+    <link rel="stylesheet" href="{% static 'todo/css/style.css' %}">
+    {% block styles %}
+    {% endblock styles %}
+</head>
+
+<body>
+    <nav>
+        <span class="terminal-prompt">$</span>
+        {% if user.is_authenticated %}
+        <a href="{% url 'home' %}">Inicio</a>
+        <span class="terminal-prompt">></span>
+        <form action="{% url 'logout' %}" method="post">
+            {% csrf_token %}
+            <button type="submit" id="logout_btn">Cerrar Session</button>
+        </form>
+        <span class="user-tag">[@{{ user.username }}]</span>
+        {% else %}
+        <a href="{% url 'login' %}">Iniciar sesion</a>
+        <span class="terminal-prompt">|</span>
+        <a href="{% url 'register' %}">Registrarse</a>
+        {% endif %}
+    </nav>
+    <main>
+        {% block content %}
+        {% endblock content %}
+    </main>
+    {% block scripts %}
+    {% endblock scripts %}
+</body>
+
 </html>

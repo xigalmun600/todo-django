@@ -2,13 +2,125 @@
 {% block title %}
     Lista de tareas
 {% endblock title %}
+{% block styles %}
+    <style>
+    #section {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    height: 94vh;
+    width: 100%;
+    padding: 0 20px;
+    justify-content: space-between;
+}
+
+#calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    grid-template-rows: auto repeat(6, 1fr);
+    flex: 1;
+    align-self: center;
+    width: 80%;
+    gap: 10px;
+    margin-top: 0;
+}
+
+
+#calendar div {
+    border: 1px solid #00ff00;
+    display: flex;
+    align-items: top;
+    justify-content: center;
+    height: 100%;
+}
+
+#calendar #month {
+    grid-column: 1 / -1;
+    aspect-ratio: unset;
+    font-size: 2rem;
+    font-weight: bold;
+    border: none;
+    color: #00ff00;
+    width: 100%;
+    text-transform: uppercase;
+}
+
+#controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    width: 80%;
+    align-self: center;
+}
+
+#controls button, #controls a {
+    color: #00ff00;
+    background-color: transparent;
+    border: none;
+    font-size: 1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+    </style>
+{% endblock styles %}
 {% block content %}
-    <h1>Mis Tareas</h1>
-    <a href="{% url "new_task" %}">Nueva tarea</a>
-    <ul>
-        {% for task in tasks %}
-            <li>{{ task.title }} {{ task.due_date }}</li>
-            <a href="{% url "details" task.pk %}">Detalles</a>
-        {% endfor %}
-    </ul>
+    <div id="section">
+        <div id="calendar">
+            <div id="month"></div>
+        </div>
+        <div id="controls">
+            <button>&lt;-- Mes anterior</button>
+            <a href="{% url 'new_task' %}">Nueva tarea</a>
+            <button>Mes siguiente --&gt;</button>
+        </div>
+    </div>
 {% endblock content %}
+{% block scripts %}
+    <script>
+    const getDaysOfTheMonth = (month, year) => new Date(year, month + 1, 0).getDate();
+    const calendar = document.querySelector("#calendar");
+    const displayMonth = document.querySelector("#month");
+    const d = new Date();
+    const prevBtn = document.querySelector("#controls button:first-child");
+    const nextBtn = document.querySelector("#controls button:last-child");
+    let currentMonth = d.getMonth();
+    let currentYear = d.getFullYear();
+
+    let updateMonth = () => {
+        const days = calendar.querySelectorAll("div:not(#month)");
+        days.forEach(day => { day.remove(); });
+
+        const date = new Date(currentYear, currentMonth);
+        displayMonth.textContent = date.toLocaleString('es-ES', { month: 'long', year: 'numeric' });
+
+        for (let i = 0; i < getDaysOfTheMonth(currentMonth, currentYear); i++) {
+            const dayDiv = document.createElement("div");
+            dayDiv.textContent = i + 1;
+            calendar.appendChild(dayDiv);
+        }
+    }
+
+    prevBtn.addEventListener('click', () => {
+        currentMonth--;
+        if (currentMonth < 0) {
+            currentMonth = 11;
+            currentYear--;
+        }
+        updateMonth();
+    });
+
+    nextBtn.addEventListener('click', () => {
+        currentMonth++;
+        if (currentMonth > 11) {
+            currentMonth = 0;
+            currentYear++;
+        }
+        updateMonth();
+    });
+
+    updateMonth();
+
+    </script>
+{% endblock scripts %}
