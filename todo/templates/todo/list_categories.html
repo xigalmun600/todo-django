@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% block title %}
+Categorias
+{% endblock title %}
+{% block styles %}
+<style>
+    #content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 0.5rem;
+        height: calc(100vh - 50px);
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    #content h1 {
+        color: #00ff00;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 1rem;
+    }
+
+    #list-card {
+        background: #1a1a1a;
+        padding: 1.5rem 2rem;
+        border: 1px solid #333;
+        border-radius: 4px;
+        width: 100%;
+        max-width: 800px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+        max-height: 60vh;
+        overflow-y: auto;
+    }
+
+    .category-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.8rem;
+        border-bottom: 1px solid #333;
+        transition: background-color 0.2s;
+    }
+
+    .category-item:hover {
+        background-color: rgba(0, 255, 0, 0.05);
+    }
+
+    .category-info {
+        flex: 1;
+    }
+
+    .category-title {
+        color: #00ff00;
+        font-weight: bold;
+    }
+
+    .category-desc {
+        font-size: 0.8rem;
+        color: #888;
+    }
+
+    .edit-link {
+        color: #000;
+        background-color: #00ff00;
+        padding: 0.4rem 0.8rem;
+        text-decoration: none;
+        font-weight: bold;
+        text-transform: uppercase;
+        font-size: 0.7rem;
+        border-radius: 2px;
+    }
+
+    .edit-link:hover {
+        background-color: #00cc00;
+    }
+
+    #content #buttons {
+        display: flex;
+        flex-direction: row;
+        gap: 1rem;
+        margin-top: 1.5rem;
+        width: 100%;
+        max-width: 800px;
+    }
+
+    #content #buttons a {
+        background-color: #00ff00;
+        color: #000;
+        border: none;
+        padding: 0.8rem 1rem;
+        font-weight: bold;
+        text-transform: uppercase;
+        cursor: pointer;
+        flex: 1;
+        text-align: center;
+        text-decoration: none;
+        font-size: 0.9rem;
+    }
+
+    #content #buttons a:hover {
+        background-color: #00cc00;
+    }
+
+    #content #buttons a.secondary {
+        background-color: transparent;
+        color: #00ff00;
+        border: 1px solid #00ff00;
+    }
+</style>
+{% endblock styles %}
+
+{% block content %}
+<section id="content">
+    <h1>Categorias</h1>
+    <div id="list-card">
+        {% for cat in categories %}
+        <div class="category-item">
+            <div class="category-info">
+                <div class="category-title">{{ cat.title }}</div>
+                {% if cat.description %}
+                <div class="category-desc">{{ cat.description|truncatechars:50 }}</div>
+                {% endif %}
+            </div>
+            <a href="{% url 'edit_category' cat.id %}" class="edit-link">Editar</a>
+        </div>
+        {% empty %}
+        <p style="text-align: center; color: #555;">No hay categorias creadas.</p>
+        {% endfor %}
+    </div>
+    <div id="buttons">
+        <a href="{% url 'new_cat' %}">Anadir nueva</a>
+        <a href="{% url 'new_task' %}" class="secondary">Volver</a>
+    </div>
+</section>
+{% endblock content %}

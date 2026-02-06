@@ -26,11 +26,9 @@ class Task(models.Model):
         IN_PROGRESS = "progress", "In progress"
         DONE = "done", "Done"
 
-    # Status
     priority = models.IntegerField(choices=Priority.choices, default=Priority.MEDIUM)
     status = models.CharField(max_length=8, choices=Status.choices, default=Status.TODO)
 
-    # Fields
     title = models.CharField(max_length=200)
     description = models.TextField(blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
@@ -38,7 +36,6 @@ class Task(models.Model):
     due_date = models.DateTimeField(null=True, blank=True)
     all_day = models.BooleanField(default=False)
 
-    # Keys
     user = models.ForeignKey(CustomUser, on_delete=models.CASCADE, related_name="tasks")
     categories = models.ManyToManyField(Category, blank=True)
 

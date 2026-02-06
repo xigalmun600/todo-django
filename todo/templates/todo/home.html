@@ -1,84 +1,144 @@
 {% extends "base.html" %}
 {% block title %}
-    Lista de tareas
+Lista de tareas
 {% endblock title %}
 {% block styles %}
-    <style>
-    #section {
-    display: flex;
-    flex-direction: column;
-    text-align: center;
-    height: 94vh;
-    width: 100%;
-    padding: 0 20px;
-    justify-content: space-between;
-}
+<style>
+    #content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 0.5rem;
+        height: calc(100vh - 50px);
+        justify-content: center;
+        overflow: hidden;
+    }
 
-#calendar {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    grid-template-rows: auto repeat(6, 1fr);
-    flex: 1;
-    align-self: center;
-    width: 80%;
-    gap: 10px;
-    margin-top: 0;
-}
+    #content #calendar {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        grid-template-rows: auto repeat(6, 1fr);
+        flex: 1;
+        align-self: center;
+        width: 80%;
+        gap: 10px;
+        margin-top: 0;
+    }
 
+    #content #calendar div.day-cell {
+        border: 1px solid #00ff00;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        height: 100%;
+        padding: 5px;
+        overflow: hidden;
+        transition: background-color 0.2s;
+    }
 
-#calendar div {
-    border: 1px solid #00ff00;
-    display: flex;
-    align-items: top;
-    justify-content: center;
-    height: 100%;
-}
+    .day-number {
+        font-size: 0.8rem;
+        color: #555;
+        align-self: flex-end;
+    }
 
-#calendar #month {
-    grid-column: 1 / -1;
-    aspect-ratio: unset;
-    font-size: 2rem;
-    font-weight: bold;
-    border: none;
-    color: #00ff00;
-    width: 100%;
-    text-transform: uppercase;
-}
+    .task-list {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        margin-top: 5px;
+    }
 
-#controls {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    padding: 10px;
-    width: 80%;
-    align-self: center;
-}
+    .task-item {
+        background-color: rgba(0, 255, 0, 0.1);
+        color: #00ff00;
+        font-size: 0.7rem;
+        padding: 2px 4px;
+        border-radius: 2px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        cursor: grab;
+        border: 1px solid transparent;
+        transition: all 0.2s;
+    }
 
-#controls button, #controls a {
-    color: #00ff00;
-    background-color: transparent;
-    border: none;
-    font-size: 1rem;
-    font-weight: bold;
-    text-transform: uppercase;
-}
-    </style>
+    .task-item:active {
+        cursor: grabbing;
+    }
+
+    .task-item:hover {
+        background-color: #00ff00;
+        color: #000;
+        box-shadow: 0 0 5px #00ff00;
+    }
+
+    #content #calendar #month {
+        grid-column: 1 / -1;
+        aspect-ratio: unset;
+        font-size: 2rem;
+        font-weight: bold;
+        border: none;
+        color: #00ff00;
+        width: 100%;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #content #controls {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        padding: 10px;
+        width: 80%;
+        align-self: center;
+        margin-top: 0.5rem;
+    }
+
+    #content #controls button,
+    #content #controls a {
+        background-color: #00ff00;
+        color: #000;
+        border: none;
+        padding: 0.8rem 1.5rem;
+        font-weight: bold;
+        text-transform: uppercase;
+        cursor: pointer;
+        text-decoration: none;
+        font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 0.3s;
+    }
+
+    #content #controls button:hover,
+    #content #controls a:hover {
+        background-color: #00cc00;
+    }
+</style>
 {% endblock styles %}
 {% block content %}
-    <div id="section">
-        <div id="calendar">
-            <div id="month"></div>
-        </div>
-        <div id="controls">
-            <button>&lt;-- Mes anterior</button>
-            <a href="{% url 'new_task' %}">Nueva tarea</a>
-            <button>Mes siguiente --&gt;</button>
-        </div>
+<section id="content">
+    {% csrf_token %}
+    <div id="calendar">
+        <div id="month"></div>
     </div>
+    <div id="controls">
+        <button>&lt;-- Mes anterior</button>
+        <a href="{% url 'new_task' %}">Nueva tarea</a>
+        <button>Mes siguiente --&gt;</button>
+    </div>
+</section>
 {% endblock content %}
 {% block scripts %}
-    <script>
+<script>
     const getDaysOfTheMonth = (month, year) => new Date(year, month + 1, 0).getDate();
     const calendar = document.querySelector("#calendar");
     const displayMonth = document.querySelector("#month");
@@ -87,6 +147,55 @@
     const nextBtn = document.querySelector("#controls button:last-child");
     let currentMonth = d.getMonth();
     let currentYear = d.getFullYear();
+
+    const tasks = [
+        {% for task in tasks %}
+    {% if task.due_date %}
+    {
+        id: "{{ task.id }}",
+            title: "{{ task.title }}",
+                date: new Date("{{ task.due_date|date:'Y-m-d H:i:s' }}")
+    },
+    {% endif %}
+    {% endfor %}
+    ];
+
+    const getCSRFToken = () => {
+        return document.querySelector('[name=csrfmiddlewaretoken]').value;
+    };
+
+    const updateTaskDate = async (taskId, newDate) => {
+        const year = newDate.getFullYear();
+        const month = (newDate.getMonth() + 1).toString().padStart(2, '0');
+        const day = newDate.getDate().toString().padStart(2, '0');
+        const dateStr = `${year}-${month}-${day} 12:00:00`;
+
+        try {
+            const response = await fetch('{% url "update_task_date" %}', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': getCSRFToken()
+                },
+                body: JSON.stringify({
+                    task_id: taskId,
+                    new_date: dateStr
+                })
+            });
+            const result = await response.json();
+            if (result.status === 'success') {
+                const task = tasks.find(t => t.id == taskId);
+                if (task) {
+                    task.date = new Date(year, newDate.getMonth(), newDate.getDate(), 12, 0, 0);
+                    updateMonth();
+                }
+            } else {
+                alert('Error al actualizar la tarea: ' + result.message);
+            }
+        } catch (error) {
+            console.error('Error:', error);
+        }
+    };
 
     let updateMonth = () => {
         const days = calendar.querySelectorAll("div:not(#month)");
@@ -97,30 +206,75 @@
 
         for (let i = 0; i < getDaysOfTheMonth(currentMonth, currentYear); i++) {
             const dayDiv = document.createElement("div");
-            dayDiv.textContent = i + 1;
+            dayDiv.classList.add("day-cell");
+
+            dayDiv.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                dayDiv.style.backgroundColor = 'rgba(0, 255, 0, 0.15)';
+            });
+
+            dayDiv.addEventListener('dragleave', () => {
+                dayDiv.style.backgroundColor = 'transparent';
+            });
+
+            dayDiv.addEventListener('drop', (e) => {
+                e.preventDefault();
+                dayDiv.style.backgroundColor = 'transparent';
+                const taskId = e.dataTransfer.getData('text/plain');
+                const newDate = new Date(currentYear, currentMonth, i + 1);
+                updateTaskDate(taskId, newDate);
+            });
+
+            const dayNumber = document.createElement("span");
+            dayNumber.textContent = i + 1;
+            dayNumber.classList.add("day-number");
+            dayDiv.appendChild(dayNumber);
+
+            const dayTasks = tasks.filter(t =>
+                t.date.getDate() === (i + 1) &&
+                t.date.getMonth() === currentMonth &&
+                t.date.getFullYear() === currentYear
+            );
+
+            if (dayTasks.length > 0) {
+                const taskContainer = document.createElement("div");
+                taskContainer.classList.add("task-list");
+                dayTasks.forEach(t => {
+                    const taskEl = document.createElement("div");
+                    taskEl.textContent = t.title;
+                    taskEl.classList.add("task-item");
+                    taskEl.draggable = true;
+
+                    taskEl.addEventListener('dragstart', (e) => {
+                        e.dataTransfer.setData('text/plain', t.id);
+                        taskEl.style.opacity = '0.5';
+                    });
+
+                    taskEl.addEventListener('dragend', () => {
+                        taskEl.style.opacity = '1';
+                    });
+
+                    taskEl.onclick = () => window.location.href = `/details/${t.id}/`;
+                    taskContainer.appendChild(taskEl);
+                });
+                dayDiv.appendChild(taskContainer);
+            }
+
             calendar.appendChild(dayDiv);
         }
     }
 
     prevBtn.addEventListener('click', () => {
         currentMonth--;
-        if (currentMonth < 0) {
-            currentMonth = 11;
-            currentYear--;
-        }
+        if (currentMonth < 0) { currentMonth = 11; currentYear--; }
         updateMonth();
     });
 
     nextBtn.addEventListener('click', () => {
         currentMonth++;
-        if (currentMonth > 11) {
-            currentMonth = 0;
-            currentYear++;
-        }
+        if (currentMonth > 11) { currentMonth = 0; currentYear++; }
         updateMonth();
     });
 
-    updateMonth();
-
-    </script>
+    updateMonth();</script>
 {% endblock scripts %}

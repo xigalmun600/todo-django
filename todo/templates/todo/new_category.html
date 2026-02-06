@@ -92,12 +92,14 @@ New category
 
 {% block content %}
 <section id="content">
-    <h1>Nueva categoría</h1>
+    <h1>Nueva categoria</h1>
     <form method="post">
         {% csrf_token %}
         {{ form.as_p }}
         <div id="buttons">
             <button type="submit">Crear</button>
+            <a href="{% url 'new_task' %}"
+                style="background-color: transparent; color: #00ff00; border: 1px solid #00ff00; flex: 1; text-align: center; text-decoration: none; padding: 0.8rem 1rem; font-weight: bold; text-transform: uppercase;">Volver</a>
         </div>
     </form>
 </section>

@@ -1,5 +1,4 @@
 # TODO: gestiona una lista de tareas
-![imagen](logo.png)
 ### Como usar:
 1. Crea un entorno de python `python -m venv .venv`
 2. Entra en el entorno de python `source .venv/bin/activate`

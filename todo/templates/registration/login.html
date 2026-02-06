@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Iniciar sesión{% endblock %}
+{% block title %}Iniciar sesion{% endblock %}
 {% block styles %}
 <style>
     #content {
@@ -89,13 +89,13 @@
 
 {% block content %}
 <section id="content">
-    <h1>Iniciar sesión</h1>
+    <h1>Iniciar sesion</h1>
     <form method="post">
         {% csrf_token %}
         {{ form.as_p }}
         <div id="buttons">
-            <button type="submit">Iniciar sesión</button>
-            <a href="{% url 'register' %}">Regístrate</a>
+            <button type="submit">Iniciar sesion</button>
+            <a href="{% url 'register' %}">Registrate</a>
         </div>
     </form>
 </section>

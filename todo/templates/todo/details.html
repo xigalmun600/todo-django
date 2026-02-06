@@ -1,6 +1,194 @@
 {% extends "base.html" %}
-{% block title %} Details {% endblock title%}
-{% block content%}
-La tarea es {{ task.title }}
+{% block title %}
+Detalles de tarea
+{% endblock title %}
+{% block styles %}
+<style>
+    #content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 0.5rem;
+        height: calc(100vh - 50px);
+        justify-content: center;
+        overflow: hidden;
+    }
 
+    #content h1 {
+        color: #00ff00;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 1rem;
+    }
+
+    #details-card {
+        background: #1a1a1a;
+        padding: 1.5rem 2rem;
+        border: 1px solid #333;
+        border-radius: 4px;
+        width: 100%;
+        max-width: 800px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .detail-group {
+        margin-bottom: 0.8rem;
+        border-bottom: 1px solid #333;
+        padding-bottom: 0.5rem;
+    }
+
+    .detail-group:last-child {
+        border-bottom: none;
+    }
+
+    .label {
+        color: #00ff00;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        display: block;
+        margin-bottom: 0.2rem;
+        opacity: 0.8;
+    }
+
+    .value {
+        color: #e0e0e0;
+        font-size: 1.1rem;
+        word-break: break-all;
+    }
+
+    .priority-pill {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 4px;
+        font-size: 0.8rem;
+        font-weight: bold;
+        text-transform: uppercase;
+    }
+
+    .priority-1 {
+        background-color: #1a331a;
+        color: #00ff00;
+        border: 1px solid #00ff00;
+    }
+
+
+    .priority-2 {
+        background-color: #33331a;
+        color: #ffff00;
+        border: 1px solid #ffff00;
+    }
+
+
+    .priority-3 {
+        background-color: #331a1a;
+        color: #ff0000;
+        border: 1px solid #ff0000;
+    }
+
+
+
+    .status-badge {
+        color: #00ff00;
+        font-weight: bold;
+    }
+
+    #content #buttons {
+        display: flex;
+        flex-direction: row;
+        gap: 1rem;
+        margin-top: 1.5rem;
+        width: 100%;
+    }
+
+    #content #buttons a {
+        background-color: #00ff00;
+        color: #000;
+        border: none;
+        padding: 0.8rem 1rem;
+        font-weight: bold;
+        text-transform: uppercase;
+        cursor: pointer;
+        flex: 1;
+        text-align: center;
+        text-decoration: none;
+        font-size: 0.9rem;
+        transition: background-color 0.3s;
+    }
+
+    #content #buttons a:hover {
+        background-color: #00cc00;
+    }
+
+    #content #buttons a.secondary {
+        background-color: transparent;
+        color: #00ff00;
+        border: 1px solid #00ff00;
+    }
+
+    #content #buttons a.secondary:hover {
+        background-color: rgba(0, 255, 0, 0.1);
+    }
+</style>
+{% endblock styles %}
+
+{% block content %}
+<section id="content">
+    <h1>Detalles de tarea</h1>
+    <div id="details-card">
+        <div class="detail-group">
+            <span class="label">Titulo</span>
+            <div class="value">{{ task.title }}</div>
+        </div>
+
+        {% if task.description %}
+        <div class="detail-group">
+            <span class="label">Descripcion</span>
+            <div class="value">{{ task.description }}</div>
+        </div>
+        {% endif %}
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="detail-group">
+                <span class="label">Prioridad</span>
+                <div class="value">
+                    <span class="priority-pill priority-{{ task.priority }}">
+                        {{ task.get_priority_display }}
+                    </span>
+                </div>
+            </div>
+            <div class="detail-group">
+                <span class="label">Estado</span>
+                <div class="value status-badge">{{ task.get_status_display }}</div>
+            </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="detail-group">
+                <span class="label">Fecha de entrega</span>
+                <div class="value">
+                    {% if task.due_date %}
+                    {{ task.due_date|date:"d/m/Y H:i" }}
+                    {% else %}
+                    <span style="opacity: 0.5;">Sin fecha</span>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="detail-group">
+                <span class="label">Categorias</span>
+                <div class="value">
+                    {% for cat in task.categories.all %}
+                    {{ cat.title }}{% if not forloop.last %}, {% endif %}
+                    {% empty %}
+                    <span style="opacity: 0.5;">Sin categoria</span>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <div id="buttons">
+            <a href="{% url 'edit_task' task.id %}">Editar</a>
+            <a href="{% url 'home' %}" class="secondary">Volver</a>
+        </div>
+    </div>
+</section>
 {% endblock content %}

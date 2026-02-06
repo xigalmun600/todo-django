@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}
+Eliminar categoria
+{% endblock title %}
+{% block styles %}
+<style>
+    #content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 0.5rem;
+        height: calc(100vh - 50px);
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    #content h1 {
+        color: #ff0000;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 1rem;
+    }
+
+    #confirm-card {
+        background: #1a1a1a;
+        padding: 2rem;
+        border: 1px solid #ff0000;
+        border-radius: 4px;
+        width: 100%;
+        max-width: 600px;
+        text-align: center;
+        box-shadow: 0 0 20px rgba(255, 0, 0, 0.2);
+    }
+
+    #confirm-card p {
+        color: #e0e0e0;
+        margin-bottom: 2rem;
+        font-size: 1.1rem;
+    }
+
+    .category-name {
+        color: #ff0000;
+        font-weight: bold;
+        font-size: 1.3rem;
+        display: block;
+        margin-top: 0.5rem;
+    }
+
+    #content #buttons {
+        display: flex;
+        flex-direction: row;
+        gap: 1rem;
+        width: 100%;
+    }
+
+    #content #buttons button,
+    #content #buttons a {
+        padding: 0.8rem 1.5rem;
+        font-weight: bold;
+        text-transform: uppercase;
+        cursor: pointer;
+        flex: 1;
+        text-align: center;
+        text-decoration: none;
+        font-size: 0.9rem;
+        border: none;
+    }
+
+    .btn-delete {
+        background-color: #ff0000;
+        color: #000;
+    }
+
+    .btn-delete:hover {
+        background-color: #cc0000;
+    }
+
+    .btn-cancel {
+        background-color: transparent;
+        color: #ff0000;
+        border: 1px solid #ff0000 !important;
+    }
+
+    .btn-cancel:hover {
+        background-color: rgba(255, 0, 0, 0.1);
+    }
+</style>
+{% endblock styles %}
+
+{% block content %}
+<section id="content">
+    <h1>Alerta</h1>
+    <div id="confirm-card">
+        <p>¿Seguro de que quieres eliminar la categoria?
+            <span class="category-name">{{ category.title }}</span>
+        </p>
+        <form method="post">
+            {% csrf_token %}
+            <div id="buttons">
+                <button type="submit" class="btn-delete">Eliminar definitivamente</button>
+                <a href="{% url 'list_categories' %}" class="btn-cancel">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock content %}

@@ -24,7 +24,7 @@ New task
 
     #content form {
         background: #1a1a1a;
-        padding: 1.5rem 2rem;
+        padding: 1rem 1.5rem;
         border: 1px solid #333;
         border-radius: 4px;
         width: 100%;
@@ -34,10 +34,10 @@ New task
 
 
     #content form p {
-        margin-bottom: 0.6rem;
+        margin-bottom: 0.4rem;
         display: flex;
         flex-direction: column;
-        gap: 0.2rem;
+        gap: 0.1rem;
     }
 
     #content label {
@@ -52,7 +52,7 @@ New task
         background-color: #0d0d0d;
         border: 1px solid #444;
         color: #e0e0e0;
-        padding: 0.5rem;
+        padding: 0.4rem;
         font-family: 'Space Mono', monospace;
         width: 100%;
         outline: none;
@@ -76,14 +76,14 @@ New task
         background-color: #00ff00;
         color: #000;
         border: none;
-        padding: 0.8rem 1rem;
+        padding: 0.5rem 1rem;
         font-weight: bold;
         text-transform: uppercase;
         cursor: pointer;
         flex: 1;
         text-align: center;
         text-decoration: none;
-        font-size: 0.9rem;
+        font-size: 0.85rem;
     }
 
     #content #buttons button:hover,
@@ -95,14 +95,12 @@ New task
     #content #buttons {
         display: flex;
         flex-direction: row;
-        gap: 1rem;
+        gap: 0.8rem;
         margin-top: 0.5rem;
         width: 100%;
     }
-
 </style>
 {% endblock styles %}
-
 {% block content %}
 <section id="content">
     <h1>Nueva tarea</h1>
@@ -111,7 +109,8 @@ New task
         {{ form.as_p }}
         <div id="buttons">
             <button type="submit">Crear</button>
-            <a href="{% url 'new_cat' %}">Añadir categoria</a>
+            <a href="{% url 'new_cat' %}">Anadir categoria</a>
+            <a href="{% url 'list_categories' %}">Editar categoria</a>
         </div>
     </form>
 </section>

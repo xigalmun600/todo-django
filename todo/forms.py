@@ -9,7 +9,10 @@ class NewTaskForm(forms.ModelForm):
         model = Task
         exclude = ("user",)
         widgets = {
-            "due_date": forms.DateTimeInput(attrs={"type": "datetime-local"}),
+            "due_date": forms.DateTimeInput(
+                format="%Y-%m-%dT%H:%M",
+                attrs={"type": "datetime-local"}
+            ),
         }
 
 
